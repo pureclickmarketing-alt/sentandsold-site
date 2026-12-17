@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flow Scorecard | Sent and Sold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--line:#2a2a2a;--ink:#fff;--soft:#d4d4d4;--mute:#8f8f8f;--g:#3ddc84;--r:#ff5f4f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:680px;margin:0 auto}
+.top{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;font-weight:600;margin-bottom:32px}
+.top b{color:var(--ink)}
+h1{font:800 clamp(38px,7vw,60px)/1.03 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0 0 16px}
+h2{font:800 clamp(26px,4.6vw,36px)/1.12 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px;outline:none}
+h3{font:700 19px/1.3 Inter,sans-serif;margin:0}
+p{margin:0}
+.lede{color:var(--soft);font-size:19px;max-width:44ch;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:4px;background:var(--g);color:#000;font:700 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
+@media(hover:hover){.btn:hover{background:#5ae598}.opt:hover{color:var(--g)}.link:hover{color:var(--ink)}}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{color:var(--mute);font-size:15px;margin-top:14px}
+.stores{display:block;width:100%;height:auto;margin-top:44px}
+.bar{height:4px;background:var(--line);margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--g);transition:width .2s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;font-weight:600;margin-bottom:34px}
+.link{background:none;border:0;padding:0;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.meta .link{min-height:24px}
+.sec{color:var(--g);font-weight:600;font-size:15px;margin-bottom:8px}
+.sec span{color:var(--mute);font-weight:500}
+.hint{color:var(--mute);font-size:15px;margin:6px 0 0}
+.opts{margin-top:26px;border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:16px;width:100%;min-height:60px;padding:14px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:500 17px/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
+.opt i{flex:none;width:20px;height:20px;border:2px solid #555;border-radius:50%}
+.opt.sq i{border-radius:3px}
+.opt.on{color:var(--g)}
+.opt.on i{border-color:var(--g);background:var(--g);box-shadow:inset 0 0 0 3px #000}
+.next{margin-top:24px}
+.flabel,label{display:block;font-weight:600;margin:30px 0 0}
+input[type=email]{width:100%;min-height:56px;margin-top:10px;padding:0 14px;border:1px solid #555;border-radius:4px;background:#0d0d0d;color:var(--ink);font:17px Inter,sans-serif}
+input[type=email]:focus{outline:none;border-color:var(--g)}
+.err{color:var(--r);font-size:15px;min-height:22px;margin:8px 0 10px}
+.score{font:800 clamp(88px,20vw,140px)/.9 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.score small{font:600 22px Inter,sans-serif;color:var(--mute);letter-spacing:0;margin-left:8px}
+.scale{display:grid;grid-template-columns:50fr 25fr 25fr;gap:3px;margin:26px 0 8px;position:relative}
+.scale i{height:10px;background:#262626}
+.scale i.here{background:var(--ink)}
+.pin{position:absolute;top:-8px;width:3px;height:26px;background:var(--g);transform:translateX(-50%)}
+.zones{display:grid;grid-template-columns:50fr 25fr 25fr;gap:3px;color:var(--mute);font-size:14px;font-weight:600;margin-bottom:34px}
+.zones .here{color:var(--ink)}
+.res h2{margin-bottom:8px}
+.sub{color:var(--soft);margin-bottom:40px}
+.label{font:700 15px Inter,sans-serif;color:var(--mute);margin:0 0 4px}
+.gaps{list-style:none;padding:0;margin:0 0 40px;counter-reset:g}
+.gaps li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.gaps li::before{counter-increment:g;content:counter(g);font:800 28px/1 "Inter Tight",sans-serif;color:var(--r);grid-row:span 4}
+.gaps .why{color:var(--soft);margin-top:6px}
+.gaps .fix{margin-top:10px}
+.gaps .fix b{color:var(--g)}
+.where{color:var(--mute);font-size:14px;margin-top:2px}
+.also{list-style:none;padding:0;margin:0 0 48px;border-top:1px solid var(--line)}
+.also li{padding:12px 0;border-bottom:1px solid var(--line)}
+.also .where{display:block}
+.flows{margin:0 0 48px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.row b{font-weight:600}
+.row span{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px}
+.row .track{grid-column:1/-1;height:6px;background:#1f1f1f}
+.row .track i{display:block;height:100%;background:var(--g)}
+.row .track i.lo{background:var(--r)}
+.row.skip b,.row.skip span{color:#5a5a5a}
+.end{border-top:2px solid var(--ink);padding-top:28px}
+.end p{color:var(--soft);margin:8px 0 22px;max-width:52ch}
+@media(max-width:560px){.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head><body style="margin:0">
+
+<section class="band"><div class="wrap">
+  <div class="top"><b>@sentandsold</b><span>Free flow scorecard</span></div>
+
+  <div id="intro">
+    <h1>Score your email and SMS flows in 2 minutes.</h1>
+    <p class="lede">Under 20 tap-to-answer questions on the automated emails and texts your store sends. You get a score out of 100, a flow-by-flow breakdown and the 3 fixes worth the most.</p>
+    <button class="btn" type="button" id="start">Start the scorecard</button>
+    <p class="note">Built for Shopify stores on Klaviyo. Nothing to log into.</p>
+    <svg class="stores" viewBox="0 0 520 170" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 166H516" stroke-opacity=".3" stroke-dasharray="6 7"/>
+      <g id="st"><rect x="44" y="82" width="64" height="16" rx="3"/><path d="M18 114V166H134V114"/><path d="M24 100H128L138 114H8Z"/><rect x="30" y="128" width="42" height="26" rx="2"/><rect x="86" y="130" width="30" height="36" rx="2"/></g>
+      <use href="#st" x="370"/>
+      <rect x="62" y="44" width="30" height="20" rx="3"/><path d="M63 46l14 10 14-10"/>
+      <g stroke="#3ddc84"><rect x="380" y="14" width="30" height="20" rx="3"/><path d="M381 16l14 10 14-10"/><rect x="418" y="14" width="30" height="20" rx="3"/><path d="M419 16l14 10 14-10"/><rect x="456" y="14" width="30" height="20" rx="3"/><path d="M457 16l14 10 14-10"/><rect x="380" y="44" width="30" height="20" rx="3"/><path d="M381 46l14 10 14-10"/><rect x="418" y="44" width="30" height="20" rx="3"/><path d="M419 46l14 10 14-10"/><rect x="456" y="44" width="30" height="20" rx="3"/><path d="M457 46l14 10 14-10"/></g>
+    </svg>
+  </div>
+
+  <div id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="qnum"></span><button class="link" type="button" id="back">Back</button></div>
+    <p class="sec" id="qsec"></p>
+    <h2 id="qtext" tabindex="-1"></h2>
+    <p class="hint" id="qhint"></p>
+    <div class="opts" id="opts"></div>
+    <button class="btn next" type="button" id="cont" hidden disabled>Continue</button>
+  </div>
+
+  <div id="gate" hidden>
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="meta"><span>Last step</span><button class="link" type="button" id="back2">Back</button></div>
+    <h2>Your score is ready.</h2>
+    <p class="hint">It shows on the next screen. We'll also email you the fix for each gap.</p>
+    <form id="form" novalidate>
+      <p class="flabel" id="revlabel">Your store's monthly revenue</p>
+      <div class="opts" id="revopts" role="group" aria-labelledby="revlabel" style="margin-top:12px"></div>
+      <label for="email">Your email</label>
+      <input type="email" id="email" autocomplete="email" placeholder="you@yourstore.com">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" type="submit">Show my score</button>
+      <p class="note">You'll also get our email and SMS ideas by email. Unsubscribe anytime.</p>
+    </form>
+  </div>
+
+  <div id="result" class="res" hidden>
+    <p class="score"><span id="score">0</span><small>/ 100</small></p>
+    <div class="scale" aria-hidden="true"><i></i><i></i><i></i><span class="pin" id="pin"></span></div>
+    <div class="zones"><span>Leaking</span><span>Missing pieces</span><span style="text-align:right">Solid</span></div>
+    <h2 id="headline"></h2>
+    <p class="sub" id="subline"></p>
+    <div id="gapwrap">
+      <p class="label">Your 3 biggest gaps</p>
+      <ol class="gaps" id="gaps"></ol>
+    </div>
+    <div id="alsowrap">
+      <p class="label">Also worth fixing</p>
+      <ul class="also" id="also"></ul>
+    </div>
+    <p class="label">Flow by flow</p>
+    <div class="flows" id="flows"></div>
+    <div class="end" id="end"></div>
+    <button class="link" type="button" id="retake">Retake the scorecard</button>
+  </div>
+</div></section>
+
+<script>
+{
+// Pure Click Marketing's Klaviyo: public site ID and the "Sent and Sold Scorecard" list.
+// Sending only works once the page is on a normal website (Framer). The Claude page blocks it.
+const KLAVIYO={companyId:"QRgJC8",listId:"WnfKKK"};
+const CALL="https://calendly.com/pureclickmarketing-v7tj/consultation-call";
+const NS="Not sure";
+
+const SEC={
+ store:["About your store",""],
+ wel:["Welcome flow","after someone joins your list"],
+ chk:["Abandoned checkout","they typed their email at checkout and left without paying"],
+ cart:["Abandoned cart","they added to cart but never started checkout"],
+ brw:["Browse abandonment","they looked at a product but didn't add it to cart"],
+ site:["Site abandonment","they came back to your site but didn't look at a product"],
+ post:["Post-purchase","after an order"],
+ rep:["Replenishment","when a customer is about to run out"],
+ win:["Winback","past customers who stopped ordering"],
+ sun:["Sunset","subscribers who stopped opening"],
+ sms:["SMS flows","texts sent automatically"]
+};
+
+// need: skip this question when a parent's answer is in the list. Its points then count as lost on the parent.
+const Q=[
+ {id:"type",key:"Store type",sec:"store",q:"Do customers buy the same product again when it runs out?",hint:"Think coffee, skincare, supplements, pet food. This one isn't scored.",
+  o:[["Yes, most of what we sell",0],["Some of our products",0],["No, people mostly buy once",0]],max:0},
+ {id:"welN",key:"Welcome emails",g:"welcome_short",sec:"wel",q:"How many emails are in your welcome series, counting every one?",o:[["None",0],["1 or 2",2],["3 or 4",4],["5 or more",6],[NS,0]],max:6,
+  gap:"Your welcome series is short",why:"Most new subscribers don't buy from the first email. Each extra email is another day they might.",
+  fix:"Run 5 or 6 emails over about 5 days: the offer, a note from the founder, why you're different, common questions, reviews, then a last chance.",
+  alt:{0:{g:"welcome_missing",gap:"You don't have a welcome series",why:"New subscribers get nothing after they sign up, so most forget you by the next day."},4:{gap:"Check what your welcome series sends",why:"If you're not sure how many emails new subscribers get, nobody is checking whether they work."}}},
+ {id:"offer",key:"Signup offer",g:"offer_weak",sec:"wel",q:"What does your signup popup offer?",o:[["A mystery discount they see after signing up",6],["$ off when they spend a minimum",5],["Free shipping",3],["A free gift",3],["Something else, like spin-to-win",3],["A straight % off, like 10%",2],["No offer or no popup",0]],max:6,
+  gap:"Your signup offer could pull more signups",why:"The offer decides how many visitors give you their email, and some offers get far more signups than others.",
+  fix:"Test a mystery discount people reveal after signing up, or $ off over a minimum so the order gets bigger too.",
+  alt:{5:{gap:"Your signup offer is easy to skip",why:"A plain 10% off looks like every other store's popup, so fewer people bother to sign up."},6:{g:"offer_missing",gap:"Visitors have no reason to sign up",why:"Without a popup and an offer, most visitors leave without giving you a way to reach them."}}},
+ {key:"Welcome speed",g:"welcome_slow",sec:"wel",need:[["welN",[0]]],q:"How soon after someone signs up does the first welcome email arrive?",o:[["Within 5 minutes",5],["Within an hour",3],["Later than that",1],[NS,0]],max:5,
+  gap:"Your first welcome email is slow",why:"People open most in the first few minutes, while they're still on your site deciding.",
+  fix:"Send email 1 the moment they sign up, with no time delay, and check that double opt-in isn't holding it back."},
+ {key:"Welcome stops on purchase",g:"welcome_buyers",sec:"wel",need:[["welN",[0]]],q:"If someone buys partway through the welcome series, what happens to the rest of it?",o:[["They stop getting it",6],["They keep getting it, offer and all",0],[NS,0]],max:6,
+  gap:"Buyers keep getting the welcome offer",why:"Someone who just paid full price gets a code the next day. They ask for a refund or learn to wait for one.",
+  fix:"Add a flow filter so anyone who places an order drops out of the welcome series."},
+ {key:"Welcome deadline",g:"no_deadline",sec:"wel",need:[["welN",[0]],["offer",[6]]],q:"Does your last welcome email say the offer is about to expire?",o:[["Yes, and it really stops working",4],["Yes, but it keeps working",2],["No",0],[NS,0]],max:4,
+  gap:"Your welcome offer never really ends",why:"The last-chance email only works if people believe the deadline.",
+  fix:"Give each subscriber their own code that expires a set number of days after signup, and put the date in the last email.",
+  alt:{2:{gap:"Your welcome series has no deadline",why:"Without an end date, people put off buying and then forget."}}},
+ {id:"chkT",key:"Checkout timing",g:"checkout_late",sec:"chk",q:"How long after they leave does the first checkout email go out?",o:[["Within an hour",7],["2 to 12 hours",4],["The next day or later",2],["We don't send one",0],[NS,0]],max:7,
+  gap:"Your checkout reminder goes out late",why:"Someone who left at checkout was minutes from paying. By tomorrow they've moved on.",
+  fix:"Send the first checkout email within an hour of them leaving.",
+  alt:{3:{g:"checkout_missing",gap:"You don't have an abandoned checkout flow",why:"These are the shoppers closest to buying, and nobody follows up with them.",fix:"Build a 3-email series: a reminder within an hour, one with reviews and shipping or return answers, then a last call."}}},
+ {key:"Checkout emails",g:"checkout_few",sec:"chk",need:[["chkT",[3]]],q:"How many checkout emails go out in total?",o:[["3 or more",5],["2",3],["1",1],[NS,0]],max:5,
+  gap:"Your checkout series is short",why:"Plenty of people need another reason, like reviews or an answer about shipping and returns.",
+  fix:"Send 3: a reminder, one with reviews and shipping or return answers, then a last call.",
+  alt:{2:{gap:"One checkout email isn't enough"}}},
+ {key:"Cart flow",g:"cart_missing",sec:"cart",q:"Do they get an email?",o:[["Yes, a separate cart series",6],["No, we only email people who start checkout",0],["No, neither group gets an email",0],[NS,0]],max:6,
+  gap:"People who add to cart hear nothing",why:"Most shoppers who add to cart never reach checkout, so a checkout-only flow misses them.",
+  fix:"Build a separate cart series triggered by Added to Cart, and pull out anyone who starts checkout so nobody gets both."},
+ {key:"Browse flow",g:"browse_missing",sec:"brw",q:"Do they get an email about the product they looked at?",o:[["Yes",5],["No",0],[NS,0]],max:5,
+  gap:"Product browsers get no follow-up",why:"Someone who looked at the same product twice is interested, and nobody reminds them.",
+  fix:"Send one email with the product they viewed and a couple of its reviews."},
+ {key:"Site abandonment flow",g:"site_missing",sec:"site",q:"Do they get an email bringing them back?",o:[["Yes",4],["No",0],[NS,0]],max:4,
+  gap:"Site visitors who leave get nothing",why:"A subscriber who comes back to your site is paying attention again, even if they don't click a product.",
+  fix:"Send one short email pointing them to your best sellers."},
+ {id:"postN",key:"Post-purchase emails",g:"post_quiet",sec:"post",q:"Besides order and shipping updates, how many emails does a new customer get in the 30 days after buying?",o:[["3 or more",6],["1 or 2",3],["None",0],[NS,0]],max:6,
+  gap:"New customers go quiet after buying",why:"The first few weeks after an order are when a customer decides whether to come back.",
+  fix:"Send 3 or more in the first 30 days: a thank-you from the founder, how to get the most out of what they bought, then what to try next."},
+ {key:"Second order email",g:"no_second_order",sec:"post",need:[["postN",[2]]],q:"Do any of those emails push a second order, like a product to try next?",o:[["Yes",6],["No",0],[NS,0]],max:6,
+  gap:"Nothing asks for the second order",why:"The second order is usually where a customer starts paying back what it cost to get them.",
+  fix:"Add an email that recommends one next product, sent around the time people usually add on or reorder."},
+ {key:"Review request",g:"no_reviews",sec:"post",q:"Do customers get asked for a review after their order arrives?",hint:"Counts if your review app sends it.",o:[["Yes",3],["No",0],[NS,0]],max:3,
+  gap:"You're not asking for reviews",why:"Your cart, welcome and product pages all sell better with more reviews on them.",
+  fix:"Ask for a review a few days after the order is delivered, not the day it ships."},
+ {key:"First vs repeat",g:"repeat_same",sec:"post",need:[["postN",[2]]],q:"Do first-time buyers get different emails than repeat customers?",o:[["Yes",3],["No, everyone gets the same",0],[NS,0]],max:3,
+  gap:"Repeat customers get first-timer emails",why:"Someone on their fifth order doesn't need the brand intro again.",
+  fix:"Split post-purchase by order count so repeat buyers get a thank-you and what's new instead."},
+ {id:"rep",key:"Replenishment",g:"no_replenish",sec:"rep",q:"When a customer is about to run out, do they get a reminder to reorder?",o:[["Yes, timed to how long each product lasts",7],["Yes, but the same timing for everything",4],["No",0],[NS,0]],max:7,
+  gap:"Nobody reminds customers to reorder",why:"When they run out, they buy from whoever is easiest, and that might not be you.",
+  fix:"Time a reminder to how long each product lasts, a few days before it runs out.",
+  alt:{1:{g:"replenish_timing",gap:"Your reorder reminders all go out at once",why:"A product that lasts 30 days and one that lasts 90 shouldn't get the same reminder date.",fix:"Set each product's reminder to how long it actually lasts."}}},
+ {key:"Winback",g:"no_winback",sec:"win",q:"If a customer hasn't ordered in a few months, do they get emails trying to bring them back?",o:[["Yes, more than one",7],["Yes, one email",4],["No",0],[NS,0]],max:7,
+  gap:"Lapsed customers aren't brought back",why:"Past customers already trust you. Winning one back costs less than finding someone new.",
+  fix:"Start a series once someone is past their usual time between orders: what's new, what others are buying, then a small offer.",
+  alt:{1:{gap:"Your winback stops at one email",why:"One email is easy to miss. Most lapsed customers need a couple of reasons before they come back."}}},
+ {key:"Sunset",g:"no_sunset",sec:"sun",q:"What happens to people who haven't opened an email in 4 to 6 months?",o:[["One last email, then we stop emailing them",4],["We remove them without asking",2],["We keep emailing them",0],[NS,0]],max:4,
+  gap:"You're still emailing people who stopped opening",why:"Mail that never gets opened pushes more of your emails toward spam for everyone, and you pay Klaviyo for those profiles.",
+  fix:"After 4 to 6 months with no opens, send one \"still want these?\" email, then suppress anyone who doesn't open it.",
+  alt:{1:{gap:"Inactive subscribers get no last chance",why:"Some of them still want your emails and would have clicked one last check-in."}}},
+ {id:"sms",key:"SMS flows",g:"sms_gaps",sec:"sms",multi:true,q:"Which of your flows also send a text?",hint:"Pick all that apply.",
+  o:[["Welcome",2],["Abandoned checkout",2],["Abandoned cart",2],["Browse or site abandonment",2],["Post-purchase or replenishment",2],["None of them",0],["We don't collect phone numbers",0]],max:10,
+  gap:"Your texts are missing from key flows",why:"Texts get read within minutes, so they catch people your emails miss."}
+];
+const EXCL=[5,6];
+const REV=["Under $10K a month","$10K to $50K a month","$50K to $100K a month","$100K+ a month"];
+
+let ans={},pos=0,rev=null;
+const $=id=>document.getElementById(id);
+const show=id=>{["intro","quiz","gate","result"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId=id=>Q.findIndex(q=>q.id===id);
+const out=k=>Q[k].id==="rep"&&ans[0]===2;
+function blocker(k){for(const [pid,vals] of Q[k].need||[]){const p=byId(pid);if(vals.includes(ans[p]))return p}return -1}
+const list=()=>Q.map((q,k)=>k).filter(k=>!out(k)&&blocker(k)<0);
+const CHK={"Welcome speed":"Check how fast your first welcome email sends","Welcome stops on purchase":"Check that buyers leave your welcome series","Welcome deadline":"Check that your welcome offer really expires","Checkout timing":"Check when your first checkout email sends","Checkout emails":"Check how many checkout emails you send","Cart flow":"Check whether cart abandoners get an email","Browse flow":"Check whether product browsers get a follow-up","Site abandonment flow":"Check whether returning visitors get a follow-up","Post-purchase emails":"Check what new customers get after buying","Second order email":"Check whether anything asks for the second order","Review request":"Check whether customers get asked for reviews","First vs repeat":"Check whether repeat buyers get different emails","Replenishment":"Check whether customers get reorder reminders","Winback":"Check whether lapsed customers hear from you","Sunset":"Check what happens to inactive subscribers"};
+const info=k=>{const q=Q[k],a=ans[k],ns=!q.multi&&a!=null&&q.o[a][0]===NS;return {...q,...(ns&&CHK[q.key]?{gap:CHK[q.key]}:{}),...((q.alt||{})[a]||{})}};
+
+function renderQ(){
+  const L=list(),k=L[pos],q=Q[k],s=SEC[q.sec];
+  $("prog").style.width=(pos/L.length*100)+"%";
+  $("qnum").textContent="Question "+(pos+1)+" of "+L.length;
+  $("qsec").innerHTML=esc(s[0])+(s[1]?" <span>· "+esc(s[1])+"</span>":"");
+  $("qtext").textContent=q.q;
+  $("qhint").textContent=q.hint||(pos===1?"Go with your best guess. \"Not sure\" is a fine answer.":"");
+  $("qhint").hidden=!$("qhint").textContent;
+  const cur=ans[k];
+  $("opts").innerHTML=q.o.map((o,i)=>{const on=q.multi?(cur||[]).includes(i):cur===i;
+    return `<button type="button" class="opt${q.multi?" sq":""}${on?" on":""}" data-i="${i}" aria-pressed="${on}"><i></i>${esc(o[0])}</button>`}).join("");
+  $("cont").hidden=!q.multi;
+  $("cont").disabled=!(q.multi&&cur&&cur.length);
+}
+function advance(){const L=list();if(pos<L.length-1){pos++;renderQ();$("qtext").focus({preventScroll:true})}else gate()}
+let busy=false;
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b||busy)return;
+  const k=list()[pos],q=Q[k],i=+b.dataset.i;
+  if(q.multi){
+    let cur=ans[k]||[];
+    if(EXCL.includes(i))cur=cur.includes(i)?[]:[i];
+    else{cur=cur.filter(x=>!EXCL.includes(x));cur=cur.includes(i)?cur.filter(x=>x!==i):[...cur,i]}
+    ans[k]=cur;renderQ();
+  }else{ans[k]=i;renderQ();busy=true;setTimeout(()=>{busy=false;advance()},170)}
+});
+$("cont").onclick=advance;
+$("start").onclick=()=>{pos=0;show("quiz");renderQ()};
+$("back").onclick=()=>{if(pos>0){pos--;renderQ()}else show("intro")};
+$("back2").onclick=()=>{pos=list().length-1;show("quiz");renderQ()};
+$("retake").onclick=()=>{ans={};pos=0;rev=null;$("email").value="";show("intro")};
+function gate(){show("gate");renderRev()}
+function renderRev(){$("revopts").innerHTML=REV.map((r,i)=>`<button type="button" class="opt${rev===i?" on":""}" data-i="${i}" aria-pressed="${rev===i}"><i></i>${esc(r)}</button>`).join("")}
+$("revopts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;rev=+b.dataset.i;renderRev();$("err").textContent=""});
+
+function pts(k){const q=Q[k],a=ans[k];if(q.multi)return Math.min(q.max,(a||[]).reduce((t,i)=>t+q.o[i][1],0));return a==null?0:q.o[a][1]}
+function results(){
+  let got=0,max=0;const lost={},secs={};
+  Q.forEach((q,k)=>{if(!q.max||out(k))return;const b=blocker(k),p=b<0?pts(k):0;
+    got+=p;max+=q.max;(secs[q.sec]=secs[q.sec]||[0,0]);secs[q.sec][0]+=p;secs[q.sec][1]+=q.max;
+    const owner=b<0?k:b;lost[owner]=(lost[owner]||0)+q.max-p});
+  const all=Object.keys(lost).map(Number).filter(k=>lost[k]>0).map(k=>({k,lost:lost[k]})).sort((a,b)=>b.lost-a.lost||a.k-b.k);
+  const top=[],used=new Set();
+  for(const g of all){if(top.length<3&&!used.has(Q[g.k].sec)){top.push(g);used.add(Q[g.k].sec)}}
+  const rest=all.filter(g=>!top.includes(g));
+  return {score:Math.round(got/max*100),top,rest,all,secs};
+}
+function fixFor(k){
+  if(Q[k].id!=="sms")return info(k).fix;
+  const a=ans[k]||[];
+  if(a.includes(6))return "Add a phone number step to your popup right after the email step, then text the offer the moment they sign up.";
+  const miss=[0,1,2,3,4].filter(i=>!a.includes(i)).map(i=>Q[k].o[i][0].toLowerCase());
+  return "Add a short text to "+miss.join(", ").replace(/, ([^,]*)$/," and $1")+". One text per flow is plenty.";
+}
+
+async function send(email,r){
+  if(!KLAVIYO.companyId||!KLAVIYO.listId)return;
+  const props={"Lead source":"Sent and Sold scorecard","Scorecard score":r.score,"Monthly revenue":REV[rev],"Scorecard top gaps":r.top.map(g=>info(g.k).g),"Scorecard all gaps":r.all.map(g=>info(g.k).g)};
+  Q.forEach((q,k)=>{const a=ans[k];props["Scorecard "+q.key]=out(k)||blocker(k)>=0?"Skipped":q.multi?(a||[]).map(i=>q.o[i][0]).join(", "):(a==null?"":q.o[a][0])});
+  const H={"Content-Type":"application/vnd.api+json",accept:"application/vnd.api+json",revision:"2026-10-15"};
+  const q="?company_id="+KLAVIYO.companyId;
+  // 1. Add to the list with email marketing consent.
+  try{await fetch("https://a.klaviyo.com/client/subscriptions"+q,{method:"POST",headers:H,
+    body:JSON.stringify({data:{type:"subscription",attributes:{profile:{data:{type:"profile",attributes:{subscriptions:{email:{marketing:{consent:"SUBSCRIBED"}}},email}}}},relationships:{list:{data:{type:"list",id:KLAVIYO.listId}}}}})})}catch(e){}
+  // 2. Record the result as an event (can trigger the fix email) and save the answers on the profile.
+  try{await fetch("https://a.klaviyo.com/client/events"+q,{method:"POST",headers:H,
+    body:JSON.stringify({data:{type:"event",attributes:{properties:props,metric:{data:{type:"metric",attributes:{name:"Completed Flow Scorecard"}}},profile:{data:{type:"profile",attributes:{email,properties:props}}}}}})})}catch(e){}
+}
+
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const email=$("email").value.trim();
+  if(rev==null){$("err").textContent="Pick your monthly revenue.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("err").textContent="That email doesn't look right.";return}
+  $("err").textContent="";
+  const r=results();send(email,r);renderResult(r);show("result");
+});
+
+function renderResult(r){
+  $("score").textContent=r.score;
+  $("pin").style.left=Math.min(99,Math.max(1,r.score))+"%";
+  const z=r.score<50?0:r.score<75?1:2;
+  document.querySelectorAll(".scale i").forEach((el,i)=>el.classList.toggle("here",i===z));
+  document.querySelectorAll(".zones span").forEach((el,i)=>el.classList.toggle("here",i===z));
+  $("headline").textContent=r.score<25?"Most of your flows are missing.":["Most of your flows have gaps.","The basics are there. Some flows are missing.","Your flows are in good shape."][z];
+  const n=r.top.length;
+  $("subline").textContent=(n?(n===1?"One thing left to fix.":"Start with these. They cost you the most."):"Every answer scored full points.")+(ans[0]===2?" Replenishment doesn't apply to your store, so your score is out of the other 93 points, scaled to 100.":"");
+  $("gapwrap").hidden=!n;
+  $("gapwrap").querySelector(".label").textContent=n===3?"Your 3 biggest gaps":n===1?"Your gap":"Your "+n+" gaps";
+  const where=g=>esc(SEC[Q[g.k].sec][0])+", "+g.lost+" points lost"+(!Q[g.k].multi&&ans[g.k]!=null&&Q[g.k].o[ans[g.k]][0]===NS?" (you weren't sure)":"");
+  $("gaps").innerHTML=r.top.map(g=>{const q=info(g.k);
+    return `<li><h3>${esc(q.gap)}</h3><p class="where">${where(g)}</p><p class="why">${esc(q.why)}</p><p class="fix"><b>Fix:</b> ${esc(fixFor(g.k))}</p></li>`}).join("");
+  $("alsowrap").hidden=!r.rest.length;
+  $("also").innerHTML=r.rest.map(g=>{const q=info(g.k);return `<li>${esc(q.gap)}<span class="where">${where(g)}</span></li>`}).join("");
+  $("flows").innerHTML=Object.keys(SEC).filter(s=>s!=="store").map(s=>{
+    const v=r.secs[s];
+    if(!v)return `<div class="row skip"><b>${esc(SEC[s][0])}</b><span>Not scored</span></div>`;
+    const pct=Math.round(v[0]/v[1]*100);
+    return `<div class="row"><b>${esc(SEC[s][0])}</b><span>${v[0]} / ${v[1]}</span><div class="track"><i class="${pct<50?"lo":""}" style="width:${pct}%"></i></div></div>`}).join("");
+  $("end").innerHTML=rev>=2
+    ?`<h2>Want these fixed for you?</h2><p>Book a call. We'll go through your flows together, show you what to fix first, and tell you straight whether we're the right people to build it.</p><a class="btn" href="${CALL}" target="_blank" rel="noopener">Book a call</a>`
+    :`<h2>Your fixes are on the way.</h2><p>We'll email you how to fix each gap, step by step in Klaviyo. New ideas go up every day on Instagram at @sentandsold.</p>`;
+}
+}
+</script>
+</body></html>
