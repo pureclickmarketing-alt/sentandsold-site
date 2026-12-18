@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flow Scorecard | Sent and Sold</title>
+<meta name="description" content="Answer under 20 quick questions about the emails and texts your store sends on its own. Get a score out of 100 and the fixes worth the most.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sentandsold.com/">
+<meta property="og:title" content="Score your email and SMS flows in 2 minutes">
+<meta property="og:description" content="A free scorecard for Shopify stores on Klaviyo. Get a score out of 100 and the fixes worth the most.">
+<meta property="og:image" content="https://sentandsold.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +83,8 @@ input[type=email]:focus{outline:none;border-color:var(--g)}
 .row.skip b,.row.skip span{color:#5a5a5a}
 .end{border-top:2px solid var(--ink);padding-top:28px}
 .end p{color:var(--soft);margin:8px 0 22px;max-width:52ch}
+.end .note{margin:18px 0 0}
+.note a{color:var(--ink)}
 @media(max-width:560px){.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -117,7 +129,7 @@ input[type=email]:focus{outline:none;border-color:var(--g)}
       <input type="email" id="email" autocomplete="email" placeholder="you@yourstore.com">
       <div class="err" id="err" role="alert"></div>
       <button class="btn" type="submit">Show my score</button>
-      <p class="note">You'll also get our email and SMS ideas by email. Unsubscribe anytime.</p>
+      <p class="note">You'll also get our email and SMS ideas by email. Unsubscribe anytime. <a href="/privacy.html">Privacy policy</a></p>
     </form>
   </div>
 
@@ -145,9 +157,11 @@ input[type=email]:focus{outline:none;border-color:var(--g)}
 <script>
 {
 // Pure Click Marketing's Klaviyo: public site ID and the "Sent and Sold Scorecard" list.
-// Sending only works once the page is on a normal website (Framer). The Claude page blocks it.
 const KLAVIYO={companyId:"QRgJC8",listId:"WnfKKK"};
-const CALL="https://calendly.com/pureclickmarketing-v7tj/consultation-call";
+const CALL="https://calendly.com/pureclickmarketing-v7tj/consultation-call?utm_source=sentandsold&utm_medium=scorecard&utm_campaign=results";
+const KIT="https://shop.beacons.ai/sentandsold/bce4a30f-3808-4218-890a-d631042df259?utm_source=sentandsold&utm_medium=scorecard&utm_campaign=results";
+// Where the visitor came from, saved with their answers.
+const SRC=(()=>{const o={};try{const p=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_content"].forEach(k=>{const v=p.get(k);if(v)o["Scorecard "+k]=v.slice(0,100)});if(document.referrer)o["Scorecard referrer"]=document.referrer.slice(0,200)}catch(e){}return o})();
 const NS="Not sure";
 
 const SEC={
@@ -186,23 +200,26 @@ const Q=[
   gap:"Your welcome offer never really ends",why:"The last-chance email only works if people believe the deadline.",
   fix:"Give each subscriber their own code that expires 5 days after they get it, and say it ends tomorrow in the last email.",
   alt:{2:{gap:"Your welcome series has no deadline",why:"Without an end date, people put off buying and then forget."}}},
- {id:"chkT",key:"Checkout timing",g:"checkout_late",sec:"chk",q:"How long after they leave does the first checkout email go out?",o:[["Within an hour",7],["2 to 12 hours",4],["The next day or later",2],["We don't send one",0],[NS,0]],max:7,
+ {id:"chkT",key:"Checkout timing",g:"checkout_late",sec:"chk",q:"How long after they leave does the first checkout email go out?",o:[["Within 30 minutes",7],["Within an hour",5],["2 to 12 hours",3],["The next day or later",1],["We don't send one",0],[NS,0]],max:7,
   gap:"Your checkout reminder goes out late",why:"Someone who left at checkout was minutes from paying. By tomorrow they've moved on.",
   fix:"Send the first checkout email 30 minutes after they leave.",
-  alt:{3:{g:"checkout_missing",gap:"You don't have an abandoned checkout flow",why:"These are the shoppers closest to buying, and nobody follows up with them.",fix:"Build 4 emails: a reminder 30 minutes after they leave, then one a day with answers to common questions, your return or money-back promise, and a short check-in. Add one text at 45 minutes."}}},
- {key:"Checkout emails",g:"checkout_few",sec:"chk",need:[["chkT",[3]]],q:"How many checkout emails go out in total?",o:[["4 or more",5],["3",4],["2",3],["1",1],[NS,0]],max:5,
+  alt:{4:{g:"checkout_missing",gap:"You don't have an abandoned checkout flow",why:"These are the shoppers closest to buying, and nobody follows up with them.",fix:"Build 4 emails: a reminder 30 minutes after they leave, then one a day with answers to common questions, your return or money-back promise, and a short check-in. Add one text at 45 minutes."}}},
+ {key:"Checkout emails",g:"checkout_few",sec:"chk",need:[["chkT",[4]]],q:"How many checkout emails go out in total?",o:[["4 or more",5],["3",4],["2",3],["1",1],[NS,0]],max:5,
   gap:"Your checkout series is short",why:"Plenty of people need another reason, like reviews or an answer about shipping and returns.",
   fix:"Send 4, a day apart: a reminder, answers to common questions, your return or money-back promise, then a short check-in.",
   alt:{3:{gap:"One checkout email isn't enough"}}},
- {key:"Cart flow",g:"cart_missing",sec:"cart",q:"Do they get an email?",o:[["Yes, a separate cart series",6],["No, we only email people who start checkout",0],["No, neither group gets an email",0],[NS,0]],max:6,
+ {key:"Cart flow",g:"cart_missing",sec:"cart",q:"How many emails do they get?",o:[["4 or more",6],["2 or 3",4],["1",2],["None",0],[NS,0]],max:6,
   gap:"People who add to cart hear nothing",why:"Most shoppers who add to cart never reach checkout, so a checkout-only flow misses them.",
-  fix:"Build a separate cart series triggered by Added to Cart, and pull out anyone who starts checkout so nobody gets both."},
- {key:"Browse flow",g:"browse_missing",sec:"brw",q:"Do they get an email about the product they looked at?",o:[["Yes",5],["No",0],[NS,0]],max:5,
+  fix:"Build a separate cart series triggered by Added to Cart, and pull out anyone who starts checkout so nobody gets both. Run 4 emails a day apart, the first at 30 minutes, plus one text at 45 minutes.",
+  alt:{1:{gap:"Your cart series is short",why:"One reminder is easy to ignore. The later emails answer the doubts that stopped them.",fix:"Run 4 emails a day apart, starting 30 minutes after they leave: a reminder, common questions, your return or money-back promise, then a short check-in."},2:{gap:"Your cart series stops at one email",why:"One reminder is easy to ignore. The later emails answer the doubts that stopped them.",fix:"Run 4 emails a day apart, starting 30 minutes after they leave: a reminder, common questions, your return or money-back promise, then a short check-in."}}},
+ {key:"Browse flow",g:"browse_missing",sec:"brw",q:"How many emails do they get about the product they looked at?",o:[["3 or more",5],["2",4],["1",3],["None",0],[NS,0]],max:5,
   gap:"Product browsers get no follow-up",why:"Someone who looked at the same product twice is interested, and nobody reminds them.",
-  fix:"Send 3 emails a day apart, starting an hour after they look: the product with two of its reviews, one customer's story, then a short check-in. Add one text at 3 hours."},
- {key:"Site abandonment flow",g:"site_missing",sec:"site",q:"Do they get an email bringing them back?",o:[["Yes",4],["No",0],[NS,0]],max:4,
+  fix:"Send 3 emails a day apart, starting an hour after they look: the product with two of its reviews, one customer's story, then a short check-in. Add one text at 3 hours.",
+  alt:{1:{gap:"Your browse series is short",why:"A customer's story and a short check-in give browsers more reasons to come back."},2:{gap:"Your browse flow stops at one email",why:"One email is easy to miss. A customer's story and a short check-in give browsers two more reasons to come back."}}},
+ {key:"Site abandonment flow",g:"site_missing",sec:"site",q:"How many emails do they get bringing them back?",o:[["2 or more",4],["1",3],["None",0],[NS,0]],max:4,
   gap:"Site visitors who leave get nothing",why:"A subscriber who comes back to your site is paying attention again, even if they don't click a product.",
-  fix:"Send 2 emails: your best sellers 4 hours after they visit, then a quick guide to which one fits them a day later. Add one text at 4 hours."},
+  fix:"Send 2 emails: your best sellers 4 hours after they visit, then a quick guide to which one fits them a day later. Add one text at 4 hours.",
+  alt:{1:{gap:"Your site abandonment flow stops at one email",why:"Some of them weren't sure where to start. A second email that helps them pick catches those people.",fix:"Add a second email a day later on which one is right for them, plus one text at 4 hours."}}},
  {id:"postN",key:"Post-purchase emails",g:"post_quiet",sec:"post",q:"Besides order and shipping updates, how many emails does a new customer get in the 30 days after buying?",o:[["4 or more",6],["3",5],["1 or 2",3],["None",0],[NS,0]],max:6,
   gap:"New customers go quiet after buying",why:"The first few weeks after an order are when a customer decides whether to come back.",
   fix:"Send 4: a thank-you 10 minutes after the order, tips when it ships, how to get the most out of it when it arrives, then a check-in 11 days after delivery."},
@@ -219,10 +236,10 @@ const Q=[
   gap:"Nobody reminds customers to reorder",why:"When they run out, they buy from whoever is easiest, and that might not be you.",
   fix:"Send 2 emails and a text timed to how long each product lasts: the first about a week before it runs out, the second 3 days later.",
   alt:{1:{g:"replenish_timing",gap:"Your reorder reminders all go out at once",why:"A product that lasts 30 days and one that lasts 90 shouldn't get the same reminder date.",fix:"Set each product's reminder to how long it actually lasts."}}},
- {key:"Winback",g:"no_winback",sec:"win",q:"If a customer hasn't ordered in a while, do they get emails trying to bring them back?",o:[["Yes, more than one",7],["Yes, one email",4],["No",0],[NS,0]],max:7,
+ {key:"Winback",g:"no_winback",sec:"win",q:"If a customer hasn't ordered in a while, do they get emails trying to bring them back?",o:[["Yes, 3 or more",7],["Yes, 2",5],["Yes, one email",3],["No",0],[NS,0]],max:7,
   gap:"Lapsed customers aren't brought back",why:"Past customers already trust you. Winning one back costs less than finding someone new.",
   fix:"Send 3 emails a day apart, starting 30 days after their last order (or your usual time between orders): what's new, then a code that lasts 2 days, then a last call.",
-  alt:{1:{gap:"Your winback stops at one email",why:"One email is easy to miss. Most lapsed customers need a couple of reasons before they come back."}}},
+  alt:{1:{gap:"Your winback is one email short",why:"The third email is the last call before the code runs out. Without it, the offer just fades away.",fix:"Add a last call a day after the offer email, the day before the code expires."},2:{gap:"Your winback stops at one email",why:"One email is easy to miss. Most lapsed customers need a couple of reasons before they come back."}}},
  {key:"Sunset",g:"no_sunset",sec:"sun",q:"What happens to people who haven't opened an email in 4 to 6 months?",o:[["One last email, then we stop emailing them",4],["We remove them without asking",2],["We keep emailing them",0],[NS,0]],max:4,
   gap:"You're still emailing people who stopped opening",why:"Mail that never gets opened pushes more of your emails toward spam for everyone, and you pay Klaviyo for those profiles.",
   fix:"After 6 months with no opens or clicks, send one \"still want to hear from us?\" email. Flag anyone who doesn't open or click within 5 days and suppress them once a month.",
@@ -292,7 +309,8 @@ function results(){
   const rest=all.filter(g=>!top.includes(g));
   return {score:Math.round(got/max*100),top,rest,all,secs};
 }
-function fixFor(k){
+function fixFor(k,r){
+  if(Q[k].key==="Second order email"&&r&&r.all.some(g=>Q[g.k].key==="Winback"))return "Building your winback flow covers this one too: 30 days after their last order, show what's new, then send a code that lasts 2 days.";
   if(Q[k].id!=="sms")return info(k).fix;
   const a=ans[k]||[];
   if(a.includes(6))return "Add a phone number step to your popup right after the email step, then text the offer 5 minutes after they sign up.";
@@ -305,6 +323,7 @@ function fixFor(k){
 async function send(email,r){
   if(!KLAVIYO.companyId||!KLAVIYO.listId)return;
   const props={"Lead source":"Sent and Sold scorecard","Scorecard score":r.score,"Monthly revenue":REV[rev],"Scorecard top gaps":r.top.map(g=>info(g.k).g),"Scorecard all gaps":r.all.map(g=>info(g.k).g)};
+  Object.assign(props,SRC);
   Q.forEach((q,k)=>{const a=ans[k];props["Scorecard "+q.key]=out(k)||blocker(k)>=0?"Skipped":q.multi?(a||[]).map(i=>q.o[i][0]).join(", "):(a==null?"":q.o[a][0])});
   const H={"Content-Type":"application/vnd.api+json",accept:"application/vnd.api+json",revision:"2026-10-15"};
   const q="?company_id="+KLAVIYO.companyId;
@@ -338,7 +357,7 @@ function renderResult(r){
   $("gapwrap").querySelector(".label").textContent=n===3?"Your 3 biggest gaps":n===1?"Your gap":"Your "+n+" gaps";
   const where=g=>esc(SEC[Q[g.k].sec][0])+", "+g.lost+" points lost"+(!Q[g.k].multi&&ans[g.k]!=null&&Q[g.k].o[ans[g.k]][0]===NS?" (you weren't sure)":"");
   $("gaps").innerHTML=r.top.map(g=>{const q=info(g.k);
-    return `<li><h3>${esc(q.gap)}</h3><p class="where">${where(g)}</p><p class="why">${esc(q.why)}</p><p class="fix"><b>Fix:</b> ${esc(fixFor(g.k))}</p></li>`}).join("");
+    return `<li><h3>${esc(q.gap)}</h3><p class="where">${where(g)}</p><p class="why">${esc(q.why)}</p><p class="fix"><b>Fix:</b> ${esc(fixFor(g.k,r))}</p></li>`}).join("");
   $("alsowrap").hidden=!r.rest.length;
   $("also").innerHTML=r.rest.map(g=>{const q=info(g.k);return `<li>${esc(q.gap)}<span class="where">${where(g)}</span></li>`}).join("");
   $("flows").innerHTML=Object.keys(SEC).filter(s=>s!=="store").map(s=>{
@@ -347,8 +366,8 @@ function renderResult(r){
     const pct=Math.round(v[0]/v[1]*100);
     return `<div class="row"><b>${esc(SEC[s][0])}</b><span>${v[0]} / ${v[1]}</span><div class="track"><i class="${pct<50?"lo":""}" style="width:${pct}%"></i></div></div>`}).join("");
   $("end").innerHTML=rev>=2
-    ?`<h2>Want these fixed for you?</h2><p>Book a call. We'll go through your flows together, show you what to fix first, and tell you straight whether we're the right people to build it.</p><a class="btn" href="${CALL}" target="_blank" rel="noopener">Book a call</a>`
-    :`<h2>Your fixes are on the way.</h2><p>We'll email you the step-by-step for your biggest gaps. New ideas go up every day on Instagram at @sentandsold.</p>`;
+    ?`<h2>Want these fixed for you?</h2><p>I'm Will. I build flows like these for stores through my agency, Pure Click Marketing. If you want everything fixed and fully built for you, book a call and we'll see if I'm a fit to help you out.</p><a class="btn" href="${CALL}" target="_blank" rel="noopener">Book a call</a><p class="note">Rather set up the basics yourself first? <a href="${KIT}" target="_blank" rel="noopener">The Flow Kit</a> has every email, text and send time for 9 core flows, for $37.</p>`
+    :`<h2>Your fixes are on the way.</h2><p>We'll email you the step-by-step for your biggest gaps. Want every email already written? The Flow Kit has all 29 emails and 7 texts for the 9 core flows, with the send time and Klaviyo settings for each.</p><a class="btn" href="${KIT}" target="_blank" rel="noopener">Get the Flow Kit for $37</a><p class="note">New ideas go up every day on Instagram at @sentandsold.</p>`;
 }
 }
 </script>
